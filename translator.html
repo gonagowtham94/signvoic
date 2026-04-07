@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SignStudio AI – Live Translator</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="main-card">
+
+    <!-- ================= TOP NAV ================= -->
+    <header class="top-nav">
+        <div class="logo">SignStudio</div>
+        <a href="index.html" class="btn-outline">Home</a>
+    </header>
+
+    <!-- ================= TRANSLATOR CORE ================= -->
+    <section class="translator-layout">
+
+        <!-- ===== LEFT : CAMERA ===== -->
+        <div>
+            <h2 class="neon-text">Live Capture</h2>
+
+            <!-- Status -->
+            <div class="status-indicator">
+                <span class="dot-live"></span>
+                <span class="status-text">Camera Idle</span>
+            </div>
+
+            <!-- Camera Frame -->
+            <div class="cam-frame glass">
+                <video id="video" autoplay playsinline></video>
+            </div>
+
+            <br>
+
+            <!-- Controls -->
+            <button class="btn-neon" onclick="startCamera()">Start Camera</button>
+        </div>
+
+        <!-- ===== RIGHT : OUTPUT ===== -->
+        <div>
+            <h2 class="neon-text">Recognition Output</h2>
+
+            <div class="output-card glass">
+                <div class="output-row">
+                    <span>Detected Sign</span>
+                    <span id="sign">—</span>
+                </div>
+                <div class="output-row">
+                    <span>Recognized Text</span>
+                    <span id="text">Waiting for gesture…</span>
+                </div>
+                <div class="output-row">
+                    <span>Confidence</span>
+                    <span id="confidence">—</span>
+                </div>
+            </div>
+
+            <br>
+
+            <button class="btn-neon">Speak</button>
+        </div>
+
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="info-section">
+        <h2 class="neon-text">How It Works</h2>
+
+        <div class="info-grid">
+            <div class="info-card glass">
+                <div class="icon">📷</div>
+                <h4>Capture Gesture</h4>
+                <p>Live camera captures the hand gesture in real time.</p>
+            </div>
+
+            <div class="info-card glass">
+                <div class="icon">🧠</div>
+                <h4>AI Processing</h4>
+                <p>CNN model extracts features and recognizes the sign.</p>
+            </div>
+
+            <div class="info-card glass">
+                <div class="icon">📝</div>
+                <h4>Text Conversion</h4>
+                <p>Recognized sign is mapped into readable text.</p>
+            </div>
+
+            <div class="info-card glass">
+                <div class="icon">🔊</div>
+                <h4>Speech Output</h4>
+                <p>Text is converted into natural speech.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TEAM ================= -->
+    <section class="info-section">
+        <h2 class="neon-text">Project Information</h2>
+
+        <div class="team-card glass">
+            <p><strong>Project:</strong> Real-Time Sign Language to Speech Translator</p>
+            <p><strong>Department:</strong> Data Science</p>
+            <p><strong>Guide:</strong> Mr. J. Suresh (Assistant Professor)</p>
+            <p><strong>SDG Goal:</strong> Goal 10 – Reduced Inequalities</p>
+        </div>
+    </section>
+
+    
+    <footer class="footer glass">
+        <div>
+            <strong>Technology Stack</strong><br>
+            Python • TensorFlow • OpenCV • Flask • HTML • CSS • JavaScript
+        </div>
+        <div>
+            <strong>Dataset</strong><br>
+            Sign Language MNIST (Kaggle)
+        </div>
+        <div>
+            <strong>Purpose</strong><br>
+            Assistive AI for inclusive communication
+        </div>
+    </footer>
+
+</div>
+
+
+<script>
+    const video = document.getElementById("video");
+    const signSpan = document.getElementById("sign");
+    const confSpan = document.getElementById("confidence");
+    
+   
+    function startCamera() {
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+                document.querySelector(".status-text").innerText = "Camera Live";
+            })
+            .catch(() => {
+                alert("Camera access denied");
+            });
+    }
+    
+    
+    setInterval(() => {
+        if (!video.srcObject) return;
+    
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0);
+    
+        const imageData = canvas.toDataURL("image/jpeg");
+    
+        fetch("http://127.0.0.1:5000/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: imageData })
+        })
+        .then(res => res.json())
+        .then(data => {
+            signSpan.innerText = data.sign;
+            confSpan.innerText = (data.confidence * 100).toFixed(1) + "%";
+        })
+        .catch(err => console.error(err));
+    
+    }, 1500); 
+    </script>
+    
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gesture Detection</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="left">
+
+    <div class="camera-box">
+      <div class="glow-circle">
+        <svg width="36" height="36" fill="none" stroke="#22d3ee" stroke-width="2">
+          <rect x="4" y="10" width="28" height="18" rx="4"/>
+          <circle cx="18" cy="19" r="5"/>
+        </svg>
+      </div>
+
+      <p>Enable your webcam to start detecting sign language</p>
+
+    <button class="btn-primary" onclick="startCamera()">
+  <span>📷</span> Start Camera
+</button>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-left">
+        <span class="dot"></span>
+        Detection Paused
+      </div>
+
+      <div class="status-right">
+        <button class="btn-small">▶ Start</button>
+        <span class="gear">⚙</span>
+      </div>
+    </div>
+
+    <div class="detected-box">
+      <div class="header">
+        <h3>Detected Gestures</h3>
+        <span class="delete">🗑</span>
+      </div>
+
+      <div class="gesture-output">
+        ✌ PEACE 👍 THUMBS UP 👍 THUMBS UP 🤟 THREE 👉 POINT 👉 POINT
+        👉 GUN 👉 POINT 👍 THUMBS UP 👍 THUMBS UP ✌ PEACE
+      </div>
+
+      <button class="btn-full">🔊 Speak Gestures</button>
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+
+    <div class="card">
+      <div class="title">
+        <div class="icon-box">🤚</div>
+        <div>
+          <p class="small">Detected Gesture</p>
+          <p class="sub">Real-time recognition</p>
+        </div>
+      </div>
+
+      <h2 class="big-text">Show a gesture...</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="card">
+      <div class="title">
+        <div class="icon-box">🕘</div>
+        <div>
+          <p class="small">Recent Gestures</p>
+          <p class="sub">Last 10 detections</p>
+        </div>
+      </div>
+
+      <div class="tags">
+        <span>✌ PEACE</span>
+        <span>👍 THUMBS UP</span>
+        <span>👉 POINT</span>
+        <span>👉 GUN</span>
+        <span>🤟 THREE</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">
+        <div class="icon-box">📘</div>
+        <div>
+          <p class="small">Gesture Guide</p>
+          <p class="sub">Learn the signs</p>
+        </div>
+      </div>
+
+      <p class="support">Supported Gestures (18)</p>
+
+      <div class="guide">
+        <div>
+          <b>ONE</b>
+          <span>One finger up</span>
+        </div>
+        <div>
+          <b>TWO</b>
+          <span>Two fingers up together</span>
+        </div>
+        <div>
+          <b>THREE</b>
+          <span>Three fingers up (index, middle, ring)</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
